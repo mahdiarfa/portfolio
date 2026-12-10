@@ -1,0 +1,490 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mahdi Arfa</title>
+<meta name="claude:search" content="Portfolio personnel en français d'un étudiant en E-Business qui vise le métier de développeur web. Présente deux projets (un site pour une salle de sport et un chatbot), les compétences, les langues, le parcours et les coordonnées avec un lien LinkedIn. Design sombre ou clair avec une carte de code en page d'accueil. Aussi appelé CV en ligne ou site personnel.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap">
+<style>
+  /* Layout: en-tête fixe, accueil en deux colonnes (texte + carte de code) sur trame discrète, projets en cartes, panneaux à colonnes pour compétences et parcours, bloc de contact final. */
+  :root {
+    --bg: #0A1424;
+    --surface: #101E34;
+    --surface-2: #152844;
+    --fg: #E8EEF7;
+    --muted: #93A4BC;
+    --line: #1F3354;
+    --accent: #5B9BFF;
+    --accent-ink: #06101F;
+    --accent-soft: #14294A;
+    --amber: #FFB547;
+    --shadow: rgba(0, 0, 0, 0.35);
+    --display: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --surface-2: #EEF3FA;
+      --fg: #0A1424;
+      --muted: #52637C;
+      --line: #D9E2EF;
+      --accent: #1E5BFF;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #E3ECFF;
+      --amber: #A85F00;
+      --shadow: rgba(20, 40, 80, 0.18);
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #F4F7FB;
+    --surface: #FFFFFF;
+    --surface-2: #EEF3FA;
+    --fg: #0A1424;
+    --muted: #52637C;
+    --line: #D9E2EF;
+    --accent: #1E5BFF;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #E3ECFF;
+    --amber: #A85F00;
+    --shadow: rgba(20, 40, 80, 0.18);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 10; background: var(--bg);
+  }
+  h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  section { scroll-margin-top: 72px; }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* En-tête */
+  .site-header { background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--fg); font-family: var(--display); font-weight: 600; margin-right: auto; }
+  .mark {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--accent-ink);
+    display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; letter-spacing: 0;
+  }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+  nav a:hover { color: var(--fg); }
+  .theme-btn {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
+    color: var(--fg); display: grid; place-items: center; cursor: pointer; padding: 0;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  @media (min-width: 641px) {
+    .site-header {
+      position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .bar { flex-wrap: nowrap; }
+  }
+  @media (max-width: 640px) {
+    nav { order: 3; width: 100%; gap: 4px 20px; }
+  }
+
+  /* Accueil */
+  .hero { position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  }
+  .hero .wrap {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 48px; align-items: center; padding-block: 80px 88px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 0.78rem;
+    color: var(--muted); border: 1px solid var(--line); background: var(--surface);
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); display: inline-block; }
+  h1 { margin-top: 24px; font-size: clamp(3rem, 9vw, 5.4rem); line-height: 1; font-weight: 700; }
+  h1 span { color: var(--accent); }
+  .role { margin-top: 20px; font-family: var(--display); font-weight: 500; font-size: clamp(1.15rem, 2.4vw, 1.45rem); }
+  .lede { margin-top: 16px; max-width: 50ch; color: var(--muted); font-size: 1.05rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; font-weight: 600;
+    font-size: 0.95rem; text-decoration: none; border: 1.5px solid var(--accent); transition: transform .15s, background-color .15s;
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { color: var(--fg); border-color: var(--line); background: var(--surface); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost:hover { border-color: var(--accent); }
+
+  .code { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 28px 60px -34px var(--shadow); min-width: 0; }
+  .code-bar { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: block; }
+  pre { margin: 0; padding: 22px 22px 26px; overflow-x: auto; font-family: var(--mono); font-size: 0.88rem; line-height: 1.8; color: var(--fg); }
+  .k { color: var(--accent); }
+  .s { color: var(--amber); }
+  .p { color: var(--muted); }
+  .cursor { display: inline-block; width: 8px; height: 1.05em; background: var(--accent); vertical-align: text-bottom; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Sections */
+  section.block { border-top: 1px solid var(--line); }
+  section.block .wrap { padding-block: 72px; }
+  .sec-head { margin-bottom: 36px; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); }
+  .sec-head p { margin-top: 10px; color: var(--muted); max-width: 56ch; }
+
+  /* Projets */
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .project { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .2s, border-color .2s; min-width: 0; }
+  .project:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .thumb {
+    height: 168px; display: grid; place-items: center; color: var(--accent); background-color: var(--accent-soft);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 28px 28px; border-bottom: 1px solid var(--line);
+  }
+  .thumb svg { width: 72px; height: 72px; display: block; }
+  .project .body { padding: 24px; }
+  .tag { display: inline-block; font-family: var(--mono); font-size: 0.74rem; color: var(--amber); border: 1px solid var(--line); border-radius: 6px; padding: 2px 10px; }
+  .project h3 { margin-top: 14px; font-size: 1.3rem; }
+  .project p { margin-top: 8px; color: var(--muted); }
+
+  /* Panneaux */
+  .panel {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  }
+  .panel > div { background: var(--surface); padding: 28px; min-width: 0; }
+  .label { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { font-family: var(--mono); font-size: 0.85rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .rows li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+  .rows li:last-child { border-bottom: 0; }
+  .rows li span:last-child { color: var(--muted); font-weight: 400; }
+  .items li { padding-bottom: 18px; }
+  .items li:last-child { padding-bottom: 0; }
+  .items strong { display: block; font-family: var(--display); font-weight: 600; font-size: 1.02rem; }
+  .items span { color: var(--muted); font-size: 0.92rem; }
+  .dotlist li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+  .dotlist li:last-child { border-bottom: 0; }
+  .dotlist li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+
+  /* Contact */
+  .cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 44px; }
+  .cta h2 { font-size: clamp(1.6rem, 3.6vw, 2.1rem); }
+  .cta p { margin-top: 12px; color: var(--muted); }
+  .cta .btn { margin-top: 24px; }
+  .contact li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .contact li:first-child { padding-top: 0; }
+  .contact li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .contact .k2 { color: var(--muted); font-size: 0.88rem; }
+  .contact .val { overflow-wrap: anywhere; user-select: text; font-weight: 500; }
+  .copy { font: inherit; font-size: 0.82rem; font-weight: 600; color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+  .copy:hover { border-color: var(--accent); }
+
+  footer .wrap { padding-block: 28px 44px; color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 48px 56px; }
+    .panel { grid-template-columns: minmax(0, 1fr); }
+    .cta { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; gap: 28px; }
+  }
+  @media (max-width: 640px) {
+    .grid2 { grid-template-columns: minmax(0, 1fr); }
+    section.block .wrap { padding-block: 52px; }
+    .contact li { grid-template-columns: minmax(0, 1fr) auto; }
+    .contact .k2 { grid-column: 1 / -1; }
+  }
+  /* Animations */
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--amber) 55%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+  @keyframes drift { from { background-position: 0 0; } to { background-position: 56px 56px; } }
+  @keyframes line-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+
+  .hero .pill { animation: rise .6s ease-out both; }
+  .hero h1 { animation: rise .6s .1s ease-out both; }
+  .hero .role { animation: rise .6s .2s ease-out both; }
+  .hero .lede { animation: rise .6s .3s ease-out both; }
+  .hero .actions { animation: rise .6s .4s ease-out both; }
+  .hero .code { animation: rise .8s .3s ease-out both, floaty 7s 1.2s ease-in-out infinite; }
+  .hero::before { animation: drift 14s linear infinite; }
+  .pill i { animation: pulse 1.8s ease-out infinite; }
+  pre .ln { display: block; animation: line-in .45s ease-out both; }
+  pre .ln:nth-of-type(1) { animation-delay: .5s; } pre .ln:nth-of-type(2) { animation-delay: .65s; }
+  pre .ln:nth-of-type(3) { animation-delay: .8s; } pre .ln:nth-of-type(4) { animation-delay: .95s; }
+  pre .ln:nth-of-type(5) { animation-delay: 1.1s; } pre .ln:nth-of-type(6) { animation-delay: 1.25s; }
+  pre .ln:nth-of-type(7) { animation-delay: 1.4s; } pre .ln:nth-of-type(8) { animation-delay: 1.55s; }
+
+  nav a { position: relative; }
+  nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  nav a:hover::after { transform: scaleX(1); }
+  .theme-btn { transition: transform .3s, border-color .2s; }
+  .theme-btn:hover { transform: rotate(180deg); }
+  .btn { position: relative; overflow: hidden; }
+  .btn.primary::after { content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent); transform: skewX(-20deg); transition: left .6s; }
+  .btn.primary:hover::after { left: 130%; }
+  .thumb svg { transition: transform .35s; }
+  .project:hover .thumb svg { transform: scale(1.18) rotate(-6deg); }
+  .chips li { transition: transform .2s, border-color .2s, color .2s; }
+  .chips li:hover { transform: translateY(-3px); border-color: var(--accent); color: var(--accent); }
+  .rows li, .dotlist li { transition: padding-left .2s; }
+  .rows li:hover, .dotlist li:hover { padding-left: 6px; }
+
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="mark">MA</span>Mahdi Arfa</a>
+    <nav aria-label="Navigation principale">
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Changer le thème">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none"></circle>
+        <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="pill"><i></i>Étudiant en E-Business · ESSECT, Tunis</p>
+        <h1>Mahdi <span>Arfa</span></h1>
+        <p class="role">Développeur web en devenir</p>
+        <p class="lede">Je crée des sites web avec HTML, CSS, JavaScript et PHP. Je suis à l'ESSECT pour l'E-Business et je vise un métier de développeur web.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projets">Voir mes projets</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/mahdi-arfa-695019380" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="code">
+        <div class="code-bar"><span class="dots"><i></i><i></i><i></i></span>mahdi.js</div>
+<pre><span class="ln"><span class="k">const</span> mahdi <span class="p">=</span> <span class="p">{</span></span><span class="ln">  objectif<span class="p">:</span> <span class="s">"Développeur web"</span><span class="p">,</span></span><span class="ln">  ecole<span class="p">:</span> <span class="s">"ESSECT, Tunis"</span><span class="p">,</span></span><span class="ln">  formation<span class="p">:</span> <span class="s">"E-Business"</span><span class="p">,</span></span><span class="ln">  stack<span class="p">:</span> <span class="p">[</span><span class="s">"HTML"</span><span class="p">,</span> <span class="s">"CSS"</span><span class="p">,</span> <span class="s">"JavaScript"</span><span class="p">,</span> <span class="s">"PHP"</span><span class="p">],</span></span><span class="ln">  langues<span class="p">:</span> <span class="p">[</span><span class="s">"Arabe"</span><span class="p">,</span> <span class="s">"Anglais"</span><span class="p">,</span> <span class="s">"Français"</span><span class="p">],</span></span><span class="ln">  projets<span class="p">:</span> <span class="k">2</span><span class="p">,</span></span><span class="ln"><span class="p">};</span></span><span class="cursor"></span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projets">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Projets</h2>
+        <p>Deux réalisations que j'ai construites.</p>
+      </div>
+      <div class="grid2">
+        <article class="project reveal">
+          <div class="thumb">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 22v20" fill="none"></path><path d="M11 26v12" fill="none"></path>
+              <path d="M46 22v20" fill="none"></path><path d="M53 26v12" fill="none"></path>
+              <path d="M18 32h28" fill="none"></path>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="tag">Site web</span>
+            <h3>Gym Way, l'Aouina</h3>
+            <p>Site web conçu pour la salle de sport Gym Way, à l'Aouina (Tunis).</p>
+          </div>
+        </article>
+        <article class="project reveal">
+          <div class="thumb">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 14h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H30l-10 9v-9h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="none"></path>
+              <circle cx="22" cy="28" r="2" fill="currentColor"></circle>
+              <circle cx="32" cy="28" r="2" fill="currentColor"></circle>
+              <circle cx="42" cy="28" r="2" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="tag">Chatbot</span>
+            <h3>Chatbot</h3>
+            <p>Projet de chatbot : un assistant qui discute avec les utilisateurs.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="competences">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Compétences</h2>
+        <p>Les langages que j'utilise et les langues que je parle.</p>
+      </div>
+      <div class="panel reveal">
+        <div>
+          <p class="label">Développement web</p>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li></ul>
+        </div>
+        <div>
+          <p class="label">Programmation</p>
+          <ul class="chips"><li>Java</li><li>C</li><li>C#</li></ul>
+        </div>
+        <div>
+          <p class="label">Langues</p>
+          <ul class="rows">
+            <li><span>Arabe</span><span>Bien</span></li>
+            <li><span>Anglais</span><span>Bien</span></li>
+            <li><span>Français</span><span>Moyen</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="parcours">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Parcours</h2>
+        <p>Mes études, mes expériences et les formations que j'ai suivies.</p>
+      </div>
+      <div class="panel reveal">
+        <div>
+          <p class="label">Études</p>
+          <ul class="items">
+            <li><strong>Licence E-Business</strong><span>2ème année, ESSECT, depuis 2026</span></li>
+            <li><strong>Baccalauréat informatique</strong><span>2025</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label">Expériences</p>
+          <ul class="items">
+            <li><strong>Stage d'un mois à la BIAT</strong><span>Banque, pendant l'été</span></li>
+            <li><strong>Membre du club InfoLab</strong><span>ESSECT</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label">Formations suivies</p>
+          <ul class="dotlist">
+            <li>Blockchain</li>
+            <li>Design et communication</li>
+            <li>Freelance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <h2>Un projet de site web ? Parlons-en.</h2>
+          <p>Écris-moi sur LinkedIn ou par email.</p>
+          <a class="btn primary" href="https://www.linkedin.com/in/mahdi-arfa-695019380" target="_blank" rel="noopener">Ouvrir LinkedIn</a>
+        </div>
+        <ul class="contact">
+          <li>
+            <span class="k2">LinkedIn</span>
+            <a class="val" href="https://www.linkedin.com/in/mahdi-arfa-695019380" target="_blank" rel="noopener">mahdi-arfa-695019380</a>
+            <button class="copy" type="button" data-copy="https://www.linkedin.com/in/mahdi-arfa-695019380">Copier</button>
+          </li>
+          <li>
+            <span class="k2">Email</span>
+            <span class="val">mahdiarfa04@gmail.com</span>
+            <button class="copy" type="button" data-copy="mahdiarfa04@gmail.com">Copier</button>
+          </li>
+          <li>
+            <span class="k2">Téléphone</span>
+            <span class="val">58 329 192</span>
+            <button class="copy" type="button" data-copy="58 329 192">Copier</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Mahdi Arfa</span><span>Tunis, Tunisie</span></div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+    } catch (e) {}
+
+    function current() {
+      var t = root.getAttribute('data-theme');
+      if (t === 'light' || t === 'dark') return t;
+      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var original = btn.textContent;
+        function flash(text) {
+          btn.textContent = text;
+          setTimeout(function () { btn.textContent = original; }, 1600);
+        }
+        function selectValue() {
+          var el = btn.parentElement.querySelector('.val');
+          var range = document.createRange();
+          range.selectNodeContents(el);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          flash('Sélectionné');
+        }
+        try {
+          navigator.clipboard.writeText(btn.dataset.copy).then(function () { flash('Copié'); }, selectValue);
+        } catch (e) {
+          selectValue();
+        }
+      });
+    });
+  })();
+</script>
+
+</body></html>
